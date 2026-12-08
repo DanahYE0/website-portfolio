@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dana Alsulimi — Web Developer, Dammam</title>
+<meta name="description" content="Dana Alsulimi, web developer in Dammam, Saudi Arabia. Corporate websites for ORA Holding and Saudi Aramco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#0E0B26;
+    --deep:#171239;
+    --violet:#7B5CFF;
+    --pink:#FF7EC4;
+    --gold:#FFD36E;
+    --sky:#EEEAFF;
+    --soft:#B9B2E6;
+    --glass:rgba(255,255,255,.05);
+    --edge:rgba(255,255,255,.12);
+    --display:"Unbounded","Trebuchet MS",sans-serif;
+    --body:"Manrope","Segoe UI",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--body);font-size:17px;line-height:1.65;color:var(--sky);background:var(--void);overflow-x:hidden}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:8px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+  /* Sky behind everything */
+  #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .nebula{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none;z-index:0}
+  .n1{width:620px;height:620px;background:var(--violet);top:-160px;right:-120px;opacity:.45}
+  .n2{width:460px;height:460px;background:var(--pink);top:300px;right:280px;opacity:.28}
+  .n3{width:520px;height:520px;background:#3A2C9E;top:120px;left:-260px;opacity:.5}
+
+  /* Nav */
+  nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(14,11,38,.55);border-bottom:1px solid var(--edge)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+  .mark{font-family:var(--display);font-weight:800;font-size:1.05rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+  .mark i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--gold) 45%,#E99A3C);box-shadow:0 0 14px var(--gold)}
+  nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:.95rem}
+  nav ul a{text-decoration:none;color:var(--soft)}
+  nav ul a:hover{color:#fff}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:180px;background:linear-gradient(transparent,var(--void));pointer-events:none;z-index:0}
+  .hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:center;min-height:calc(100vh - 64px);padding-top:40px;padding-bottom:40px}
+  .hello{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);font-size:.92rem;color:var(--soft);margin-bottom:24px}
+  .hello b{width:8px;height:8px;border-radius:50%;background:#5BE3A0;box-shadow:0 0 10px #5BE3A0}
+  h1{font-family:var(--display);font-weight:800;font-size:clamp(2.8rem,6.4vw,5.2rem);line-height:1;margin:0 0 24px;letter-spacing:-.02em;
+     background:linear-gradient(100deg,#fff 10%,#F6D9FF 45%,var(--pink) 75%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:1.2rem;max-width:28em;margin:0 0 34px;color:var(--soft)}
+  .lead strong{color:#fff;font-weight:700}
+  .actions{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem;transition:transform .2s, box-shadow .2s}
+  .btn-primary{background:linear-gradient(100deg,var(--pink),var(--violet));color:#fff;box-shadow:0 10px 30px -8px rgba(255,126,196,.7)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px -8px rgba(255,126,196,.85)}
+  .btn-ghost{background:var(--glass);border:1px solid var(--edge);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+
+  /* Orbit */
+  .system{position:relative}
+  .orbit{width:100%;height:auto;display:block;overflow:visible}
+  .orbit .ring{fill:none;stroke:rgba(185,178,230,.22);stroke-width:1}
+  .orbit .ring-dash{fill:none;stroke:rgba(255,126,196,.35);stroke-width:1.2;stroke-dasharray:2 10;transform-origin:300px 300px;animation:spin 90s linear infinite}
+  .orbit .ring-dash.rev{animation-direction:reverse;animation-duration:140s;stroke:rgba(255,211,110,.3)}
+  .orbit text{font-family:var(--body);font-size:13.5px;font-weight:500;fill:#E4DFFF}
+  .orbit .sun-label{font-family:var(--display);font-weight:800;font-size:15px;fill:#3A1E00}
+  .planet{transition:transform .25s;transform-box:fill-box;transform-origin:center}
+  .orbit a:hover .planet,.orbit a:focus-visible .planet{transform:scale(1.35)}
+  .orbit a:focus-visible{outline:none}
+  .orbit a:hover text{fill:#fff}
+  .comet{transform-origin:300px 300px;animation:spin 24s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .sun{animation:pulse 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes pulse{50%{transform:scale(1.06)}}
+  .legend{display:flex;gap:22px;justify-content:center;font-size:.9rem;color:var(--soft);margin-top:6px;flex-wrap:wrap}
+  .legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+  .legend .l-live::before{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+  .legend .l-int::before{background:var(--pink);box-shadow:0 0 8px var(--pink)}
+  .legend .l-prog::before{border:1.5px dashed var(--soft)}
+
+  /* Sections */
+  section{padding:110px 0;position:relative}
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.1;margin:0 0 14px;letter-spacing:-.015em}
+  .intro{color:var(--soft);max-width:36em;margin:0 0 48px;font-size:1.08rem}
+
+  .card{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--edge);border-radius:24px;backdrop-filter:blur(6px)}
+
+  /* About */
+  .about .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+  .about p{margin:0 0 18px;color:var(--soft);max-width:34em}
+  .about p strong{color:#fff}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .stat{padding:26px 24px}
+  .stat strong{display:block;font-family:var(--display);font-weight:800;font-size:2.4rem;line-height:1.1;background:linear-gradient(100deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+  .stat span{color:var(--soft);font-size:.95rem}
+
+  /* Work */
+  .sites{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;list-style:none;margin:0;padding:0}
+  .site{display:block;padding:28px;text-decoration:none;position:relative;overflow:hidden;transition:transform .25s,border-color .25s;height:100%}
+  .site::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-80px;top:-80px;background:radial-gradient(circle,rgba(255,126,196,.35),transparent 70%);opacity:0;transition:opacity .3s}
+  a.site:hover{transform:translateY(-4px);border-color:rgba(255,126,196,.55)}
+  a.site:hover::after{opacity:1}
+  .site .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+  .site .company{font-family:var(--display);font-weight:600;font-size:1.3rem}
+  .pill{font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:999px}
+  .pill.live{background:rgba(91,227,160,.14);color:#7FF0B8}
+  .pill.int{background:rgba(255,126,196,.15);color:var(--pink)}
+  .site p{margin:0 0 18px;color:var(--soft)}
+  .site .url{font-weight:700;color:var(--gold);font-size:.95rem}
+  .soon{margin-top:20px;padding:24px 28px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .soon h3{margin:0;font-size:1rem;font-family:var(--display);font-weight:600}
+  .soon ul{display:flex;gap:10px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+  .soon li{border:1px dashed rgba(185,178,230,.5);border-radius:999px;padding:6px 14px;font-size:.92rem;color:var(--soft)}
+
+  /* Experience */
+  .timeline{list-style:none;margin:0;padding:0;position:relative}
+  .timeline::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--pink),var(--violet),transparent)}
+  .timeline li{position:relative;padding:0 0 28px 52px}
+  .timeline li::before{content:"";position:absolute;left:2px;top:28px;width:20px;height:20px;border-radius:50%;background:var(--deep);border:2px solid var(--violet)}
+  .timeline li.now::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 18px var(--gold)}
+  .timeline .card{padding:24px 28px}
+  .timeline .when{font-size:.9rem;color:var(--pink);font-weight:700}
+  .timeline h3{font-family:var(--display);font-weight:600;font-size:1.25rem;margin:4px 0 2px}
+  .timeline .org{margin:0 0 8px;color:#fff}
+  .timeline p{margin:0;color:var(--soft);max-width:44em}
+
+  /* Skills */
+  .skills .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .skills .card{padding:28px}
+  .skills h3{font-family:var(--display);font-weight:600;font-size:1.1rem;margin:0 0 16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+  .chips li{padding:7px 14px;border-radius:999px;background:rgba(123,92,255,.18);border:1px solid rgba(123,92,255,.4);font-size:.92rem}
+  .list{list-style:none;margin:0;padding:0}
+  .list li{padding:9px 0;border-bottom:1px solid var(--edge);color:var(--soft);font-size:.96rem}
+  .list li:last-child{border-bottom:0}
+
+  /* Contact */
+  .contact .card{text-align:center;padding:72px 32px;background:radial-gradient(ellipse at 50% 0%,rgba(255,126,196,.25),transparent 60%),linear-gradient(160deg,rgba(123,92,255,.22),rgba(255,255,255,.03))}
+  .contact p{color:var(--soft);max-width:30em;margin:0 auto 32px;font-size:1.1rem}
+  .contact .actions{justify-content:center}
+  footer{padding:32px 0 40px;text-align:center;color:var(--soft);font-size:.9rem;position:relative;z-index:1}
+
+  @media (prefers-reduced-motion:reduce){
+    .comet,.ring-dash,.sun{animation:none}
+    html{scroll-behavior:auto}
+    .btn,.site{transition:none}
+  }
+  @media (max-width:900px){
+    nav ul{display:none}
+    .hero .wrap{grid-template-columns:1fr;min-height:auto;padding-top:56px;padding-bottom:56px}
+    .about .wrap{grid-template-columns:1fr;gap:32px}
+    .sites{grid-template-columns:1fr}
+    .skills .cols{grid-template-columns:1fr}
+    section{padding:72px 0}
+    .orbit text{font-size:20px}
+    .orbit .sun-label{font-size:19px}
+    .stat strong{font-size:1.9rem}
+  }
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top"><i></i>Dana Alsulimi</a>
+    <ul>
+      <li><a href="#work">Websites</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="nebula n1"></div><div class="nebula n2"></div><div class="nebula n3"></div>
+  <div class="wrap">
+    <div>
+      <span class="hello"><b></b>Open to new opportunities in the Eastern Province</span>
+      <h1>Dana<br>Alsulimi</h1>
+      <p class="lead">Web developer in Dammam. I build and maintain corporate websites, from the first requirements to live deployment. <strong>Seven live so far</strong> for ORA Holding and Saudi Aramco, and four more under construction.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#work">Explore my websites</a>
+        <a class="btn btn-ghost" href="Dana_Alsulimi_Web_Developer_CV.pdf" download>Download CV</a>
+      </div>
+    </div>
+
+    <div class="system">
+      <svg class="orbit" viewBox="0 0 600 600" role="img" aria-labelledby="orbit-title">
+        <title id="orbit-title">The websites Dana has built and is building, shown as planets orbiting her</title>
+        <defs>
+          <radialGradient id="g-sun" cx="40%" cy="38%" r="65%">
+            <stop offset="0" stop-color="#FFF7DA"/><stop offset=".45" stop-color="#FFD36E"/><stop offset="1" stop-color="#F08A3C"/>
+          </radialGradient>
+          <radialGradient id="g-halo" r="50%">
+            <stop offset="0" stop-color="#FFD36E" stop-opacity=".55"/><stop offset="1" stop-color="#FF7EC4" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="g-live" cx="35%" cy="35%" r="70%">
+            <stop offset="0" stop-color="#FFF6D6"/><stop offset=".5" stop-color="#FFD36E"/><stop offset="1" stop-color="#E7953E"/>
+          </radialGradient>
+          <radialGradient id="g-int" cx="35%" cy="35%" r="70%">
+            <stop offset="0" stop-color="#FFE2F1"/><stop offset=".55" stop-color="#FF7EC4"/><stop offset="1" stop-color="#B7448A"/>
+          </radialGradient>
+          <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <circle class="ring" cx="300" cy="300" r="110"/>
+        <circle class="ring" cx="300" cy="300" r="185"/>
+        <circle class="ring" cx="300" cy="300" r="260"/>
+        <circle class="ring-dash" cx="300" cy="300" r="147"/>
+        <circle class="ring-dash rev" cx="300" cy="300" r="222"/>
+
+        <g class="comet" aria-hidden="true">
+          <circle cx="560" cy="300" r="4" fill="#fff" filter="url(#glow)"/>
+        </g>
+
+        <circle cx="300" cy="300" r="105" fill="url(#g-halo)"/>
+        <circle class="sun" cx="300" cy="300" r="48" fill="url(#g-sun)" filter="url(#glow)"/>
+        <text class="sun-label" x="300" y="306" text-anchor="middle">Dana</text>
+
+        <a href="https://oraholding.com.sa" target="_blank" rel="noopener"><title>ORA Holding — oraholding.com.sa</title>
+          <circle class="planet" cx="222" cy="222" r="14" fill="url(#g-live)" filter="url(#glow)"/>
+          <text x="204" y="198" text-anchor="end">ORA Holding</text></a>
+        <a href="https://cost.com.sa" target="_blank" rel="noopener"><title>COST — cost.com.sa</title>
+          <circle class="planet" cx="395" cy="355" r="12" fill="url(#g-live)" filter="url(#glow)"/>
+          <text x="415" y="360">COST</text></a>
+        <a href="https://pacost.com" target="_blank" rel="noopener"><title>PA COST — pacost.com</title>
+          <circle class="planet" cx="430" cy="169" r="12" fill="url(#g-live)" filter="url(#glow)"/>
+          <text x="450" y="160">PA COST</text></a>
+        <a href="https://othmanconsult.com" target="_blank" rel="noopener"><title>AOC — othmanconsult.com</title>
+          <circle class="planet" cx="146" cy="400" r="12" fill="url(#g-live)" filter="url(#glow)"/>
+          <text x="126" y="405" text-anchor="end">AOC</text></a>
+        <a href="https://oratrading.com.sa" target="_blank" rel="noopener"><title>ORA Trading — oratrading.com.sa</title>
+          <circle class="planet" cx="300" cy="485" r="12" fill="url(#g-live)" filter="url(#glow)"/>
+          <text x="280" y="490" text-anchor="end">ORA Trading</text></a>
+        <a href="https://oraac.com.sa" target="_blank" rel="noopener"><title>ORA AC — oraac.com.sa</title>
+          <circle class="planet" cx="125" cy="243" r="12" fill="url(#g-live)" filter="url(#glow)"/>
+          <text x="105" y="248" text-anchor="end">ORA AC</text></a>
+
+        <g><title>Saudi Aramco M&amp;PDD welcoming website (internal)</title>
+          <circle cx="300" cy="40" r="12" fill="url(#g-int)" filter="url(#glow)"/>
+          <text x="320" y="45">Aramco M&amp;PDD</text></g>
+        <g><title>ORA Eastern Real Estate — under construction</title>
+          <circle cx="522" cy="435" r="10" fill="none" stroke="#B9B2E6" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <text x="505" y="467" text-anchor="end">Eastern Real Estate</text></g>
+        <g><title>ORA Fire Solutions — under construction</title>
+          <circle cx="78" cy="435" r="10" fill="none" stroke="#B9B2E6" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <text x="96" y="467">Fire Solutions</text></g>
+        <g><title>ORA Fuel — under construction</title>
+          <circle cx="78" cy="165" r="10" fill="none" stroke="#B9B2E6" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <text x="96" y="150">ORA Fuel</text></g>
+        <g><title>ORA Environment — under construction</title>
+          <circle cx="378" cy="223" r="10" fill="none" stroke="#B9B2E6" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <text x="394" y="214">ORA Environment</text></g>
+      </svg>
+      <div class="legend"><span class="l-live">Live website</span><span class="l-int">Internal</span><span class="l-prog">Under construction</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="about" id="about">
+    <div class="wrap">
+      <div>
+        <h2>From support desk to web developer</h2>
+        <p>I started at ORA Holding in IT support, fixing the computers, networks and email people rely on every day. That taught me how real users meet a system. In July 2026 I moved into web development, and I now <strong>build and maintain the websites of the group and its companies</strong>.</p>
+        <p>Before that, I interned at <strong>Saudi Aramco</strong>, building an onboarding website for the Management &amp; Professional Development Department. I'm studying Computer Science at Saudi Electronic University and preparing for Microsoft Azure certification.</p>
+      </div>
+      <div class="stats">
+        <div class="card stat"><strong>7 + 4</strong><span>websites live + under construction</span></div>
+        <div class="card stat"><strong>2+ yrs</strong><span>at ORA Holding</span></div>
+        <div class="card stat"><strong>4.40</strong><span>GPA out of 5, Diploma in E-Commerce</span></div>
+        <div class="card stat"><strong>2</strong><span>recognitions, ORA Holding and Saudi Aramco</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="wrap">
+      <h2>Websites I've built</h2>
+      <p class="intro">Each one shaped by the company's requirements and brand, and responsive on phone and desktop. Tap any of them to visit.</p>
+      <ul class="sites">
+        <li><a class="card site" href="https://oraholding.com.sa" target="_blank" rel="noopener">
+          <div class="top"><span class="company">ORA Holding</span><span class="pill live">Live</span></div>
+          <p>The group's corporate website, presenting ORA Holding and its subsidiaries.</p>
+          <span class="url">oraholding.com.sa</span></a></li>
+        <li><a class="card site" href="https://pacost.com" target="_blank" rel="noopener">
+          <div class="top"><span class="company">PA COST</span><span class="pill live">Live</span></div>
+          <p>A responsive corporate website built around PA COST's services and brand.</p>
+          <span class="url">pacost.com</span></a></li>
+        <li><a class="card site" href="https://cost.com.sa" target="_blank" rel="noopener">
+          <div class="top"><span class="company">COST</span><span class="pill live">Live</span></div>
+          <p>Responsive company pages built around COST's branding and services.</p>
+          <span class="url">cost.com.sa</span></a></li>
+        <li><a class="card site" href="https://othmanconsult.com" target="_blank" rel="noopener">
+          <div class="top"><span class="company">AOC</span><span class="pill live">Live</span></div>
+          <p>A corporate website with clear navigation and consistent branding.</p>
+          <span class="url">othmanconsult.com</span></a></li>
+        <li><a class="card site" href="https://oratrading.com.sa" target="_blank" rel="noopener">
+          <div class="top"><span class="company">ORA Trading</span><span class="pill live">Live</span></div>
+          <p>Company pages that give ORA Trading its online presence.</p>
+          <span class="url">oratrading.com.sa</span></a></li>
+        <li><a class="card site" href="https://oraac.com.sa" target="_blank" rel="noopener">
+          <div class="top"><span class="company">ORA AC</span><span class="pill live">Live</span></div>
+          <p>A responsive website shaped by the company's brand identity.</p>
+          <span class="url">oraac.com.sa</span></a></li>
+        <li><div class="card site">
+          <div class="top"><span class="company">Saudi Aramco</span><span class="pill int">Internal</span></div>
+          <p>The M&amp;PDD Welcoming Website, helping new employees settle in.</p>
+          <span class="url">Internal network</span></div></li>
+      </ul>
+      <div class="card soon">
+        <h3>Under construction</h3>
+        <ul><li>ORA Fire Solutions</li><li>ORA Eastern Real Estate</li><li>ORA Environment</li><li>ORA Fuel</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="experience" id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <p class="intro">From internship to web developer in under three years.</p>
+      <ol class="timeline">
+        <li class="now"><div class="card">
+          <span class="when">Jul 2026 – present</span>
+          <h3>Web Developer</h3>
+          <p class="org">ORA Holding, Khobar</p>
+          <p>Build and maintain the websites of the group's companies in HTML, CSS, JavaScript and PHP. Turn management requests into pages and features, and deploy updates.</p>
+        </div></li>
+        <li><div class="card">
+          <span class="when">Dec 2024 – Jul 2026</span>
+          <h3>IT Support Specialist</h3>
+          <p class="org">ORA Holding, Khobar</p>
+          <p>Supported staff with hardware, software, networks and email. Set up computers, printers and shared resources.</p>
+        </div></li>
+        <li><div class="card">
+          <span class="when">Mar 2024 – Jun 2024</span>
+          <h3>Website Development Intern</h3>
+          <p class="org">Saudi Aramco, Dhahran</p>
+          <p>Built the M&amp;PDD welcoming website and contributed to the VCIP project, earning a Certificate of Appreciation.</p>
+        </div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="skills" id="skills">
+    <div class="wrap">
+      <h2>Skills and learning</h2>
+      <p class="intro">What I work with every day, and what I'm learning next.</p>
+      <div class="cols">
+        <div class="card">
+          <h3>Tools I build with</h3>
+          <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>Responsive design</li><li>Git</li><li>GitHub</li><li>VS Code</li></ul>
+        </div>
+        <div class="card">
+          <h3>Certificates</h3>
+          <ul class="list"><li>Cisco: web, Python and C++ essentials</li><li>Cisco: Linux and networking</li><li>SDAIA: fundamentals of AI</li><li>Saudi Aramco: cooperative training</li><li>Microsoft Azure AZ-900 and AZ-204, preparing</li></ul>
+        </div>
+        <div class="card">
+          <h3>Education</h3>
+          <ul class="list"><li>BSc Computer Science, Saudi Electronic University, expected 2029</li><li>Diploma in E-Commerce, TVTC, GPA 4.40 of 5</li><li>Arabic, native</li><li>English, professional</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="card">
+        <h2>Let's build something together</h2>
+        <p>I'm open to web development roles in Dammam, Dhahran and Khobar, full-time and on-site.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:danstar103@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/danaalsulimi" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="tel:+966553197328">+966 55 319 7328</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Designed and built by Dana Alsulimi, 2026</footer>
+
+<script>
+(function(){
+  var c=document.getElementById('stars'),x=c.getContext('2d'),stars=[],dpr=Math.min(window.devicePixelRatio||1,2);
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){
+    c.width=innerWidth*dpr;c.height=innerHeight*dpr;
+    var n=Math.round(innerWidth*innerHeight/5000);stars=[];
+    for(var i=0;i<n;i++)stars.push({x:Math.random()*c.width,y:Math.random()*c.height,r:(Math.random()*1.2+.3)*dpr,p:Math.random()*6.28,s:.4+Math.random()*1.2,h:Math.random()<.12});
+    draw(0);
+  }
+  function draw(t){
+    x.clearRect(0,0,c.width,c.height);
+    for(var i=0;i<stars.length;i++){var s=stars[i],a=still?.7:.35+.65*Math.abs(Math.sin(s.p+t*.0006*s.s));
+      x.globalAlpha=a;x.fillStyle=s.h?'#FFC6E5':'#FFFFFF';x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill();}
+  }
+  function loop(t){draw(t);requestAnimationFrame(loop)}
+  addEventListener('resize',size);size();
+  if(!still)requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
